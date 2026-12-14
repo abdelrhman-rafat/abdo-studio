@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الزوار</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--line:#2a3240;--txt:#e8edf5;--dim:#9aa7b8;--acc:#ffd43b;--acc2:#3ddc97;--bad:#ff6b6b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Cairo",system-ui,Tahoma,sans-serif;font-size:16px}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:20px;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:13.5px;margin:0 0 18px;line-height:1.7}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  input{width:100%;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-family:inherit;font-size:16px}
+  button{margin-top:10px;background:var(--acc);color:#111;border:0;border-radius:12px;padding:12px 18px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .stat{display:flex;gap:10px;flex-wrap:wrap}
+  .stat div{flex:1;min-width:120px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:22px;color:var(--acc)}
+  .stat span{font-size:12px;color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:12px}
+  .bad{color:var(--bad)}
+  .ok{color:var(--acc2)}
+  .note{font-size:12.5px;color:var(--dim);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة الزوار</h1>
+  <p class="sub">الصفحة دي مش مربوطة بأي لينك في الموقع. اللي فيها: مين دخل، آخر نشاط، والوصف المختصر للطلب — مفيش نص رسالة.</p>
+
+  <div class="card" id="gate">
+    <label for="pw">كلمة السر</label>
+    <input id="pw" type="password" autocomplete="off">
+    <button id="go">افتح</button>
+    <p class="note" id="gateMsg" style="margin-top:10px"></p>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="card"><div class="stat" id="stats"></div></div>
+    <div class="card"><h1 style="font-size:16px">آخر الزوار</h1><table id="tbl"><thead><tr><th>دخل</th><th>آخر نشاط</th><th>الطلب</th><th>النوع</th></tr></thead><tbody></tbody></table></div>
+    <div class="card"><h1 style="font-size:16px">محاولات أو أخطاء</h1><div id="abuse" class="note"></div></div>
+  </div>
+</div>
+<script>
+const ADMIN_ENDPOINT = '';               /* TODO: نفس رابط Apps Script */
+const ADMIN_HASH = 'd4debeda0753f2408e3bb65336670c2e871298b7e5b8c2419ea1cf01f042aa3b';   /* sha256 لكلمة السر */
+const ADMIN_TOKEN = '';                  /* TODO: توكن القراءة اللي هيحطه السكربت */
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+async function sha256(t){
+  const b=new TextEncoder().encode(t);
+  const d=await crypto.subtle.digest('SHA-256',b);
+  return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+document.getElementById('go').onclick=async ()=>{
+  const msg=document.getElementById('gateMsg');
+  const h=await sha256(document.getElementById('pw').value);
+  if(h!==ADMIN_HASH){ msg.textContent='كلمة السر غلط.'; msg.className='note bad'; return; }
+  if(!ADMIN_ENDPOINT){ msg.textContent='كلمة السر صح، بس اللوحة لسه مش متوصلة بالسجل. محتاج رابط الـApps Script.'; msg.className='note ok'; return; }
+  document.getElementById('gate').style.display='none';
+  document.getElementById('dash').style.display='block';
+  load();
+};
+async function load(){
+  const url=ADMIN_ENDPOINT+'?mode=list&token='+encodeURIComponent(ADMIN_TOKEN);
+  let rows=[];
+  try{ const r=await fetch(url); const j=await r.json(); rows=(j&&j.rows)||[]; }
+  catch(e){ document.getElementById('abuse').textContent='مش قادر أقرأ السجل: '+e.message; return; }
+  const days={};
+  rows.forEach(x=>{ const d=String(x.ts||'').slice(0,10); days[d]=(days[d]||0)+1; });
+  const st=document.getElementById('stats');
+  st.innerHTML='<div><b>'+rows.length+'</b><span>إجمالي الدخول</span></div>'+
+    Object.keys(days).sort().slice(-3).map(d=>'<div><b>'+days[d]+'</b><span>'+esc(d)+'</span></div>').join('');
+  const tb=document.querySelector('#tbl tbody');
+  tb.innerHTML=rows.slice(-60).reverse().map(x=>'<tr><td>'+esc(String(x.ts||'').slice(0,16).replace('T',' '))+
+    '</td><td>'+esc(String(x.last||'').slice(0,16).replace('T',' '))+
+    '</td><td>'+esc(x.brief||'—')+'</td><td>'+esc(x.kind||'')+'</td></tr>').join('')||'<tr><td colspan="4">مفيش صفوف.</td></tr>';
+  const bad=rows.filter(x=>x.kind==='error');
+  document.getElementById('abuse').textContent = bad.length? bad.slice(-20).map(x=>String(x.ts||'').slice(0,16)+' — '+x.brief).join('\n') : 'مفيش حاجة مسجّلة.';
+}
+</script>
+</body>
+</html>
