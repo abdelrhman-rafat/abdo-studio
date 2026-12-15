@@ -126,9 +126,11 @@
   .welcome .sub{font-size:15px;color:var(--dim);line-height:1.8;margin:0 0 16px}
   .logline{font-size:12.5px;color:var(--dim);margin:0 0 14px;opacity:.85;line-height:1.9}
   .retention{font-size:12px;opacity:.9}
-  .catpick{margin-top:14px}
+  .catpick{margin:0 0 16px}
   .catlbl{font-size:12.5px;color:var(--dim);margin-bottom:7px}
-  .catchips{display:flex;flex-wrap:wrap;gap:7px}
+  .catchips{display:flex;gap:7px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .catchips::-webkit-scrollbar{display:none}
+  @media(min-width:700px){.catchips{flex-wrap:wrap;overflow:visible}}
   .catchips button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:999px;
     padding:7px 13px;font-family:inherit;font-size:13px;cursor:pointer}
   .catchips button.on{border-color:var(--acc);color:var(--acc)}
@@ -203,12 +205,6 @@
     <h1>عايز تعمل إيه النهاردة؟</h1>
     <p class="sub">اكتب فكرة، اسأل سؤال، أو اختار من اللي تحت. المساعد بيرد بالمصري ويسألك لو محتاج توضيح.</p>
     <p class="logline">بنسجل عدد الزوار وطبيعة الطلبات بشكل مختصر — مش بنسجل كلامكم.<br><span class="retention">السجل بيتشال بعد ٣٠ يوم.</span></p>
-    <div class="sugs">
-      <button data-s="اكتبلي سكريبت ريلز ٣٠ ثانية بالمصري عن [موضوعك]. أول ٣ ثواني جملة توقف السكرول، وبعدها ٣ نقاط قيمة سريعة، وآخر ٣ ثواني دعوة للمتابعة، و٧ هاشتاجات في الآخر."><b>سكريبت ريلز ٣٠ ثانية</b><span>جاهز للتصوير، بالهاشتاجات</span></button>
-      <button data-s="اكتبلي ٣ نسخ كابشن لبوست انستجرام عن [موضوعك]: واحدة قصيرة، وواحدة على شكل حكاية، وواحدة بسؤال للجمهور. كل واحدة تنتهي بـ١٠ هاشتاجات."><b>٣ كابشنات لبوست</b><span>قصير + حكاية + سؤال</span></button>
-      <button data-s="عندي فكرة: [فكرتك]. طلّعلي منها ٣ زوايا مختلفة، واختار أحسن واحدة وقلّي ليه، واكتب أول سطر لكل زاوية."><b>عندي فكرة</b><span>طلّع منها ٣ زوايا</span></button>
-      <button data-s="إديني ٧ أفكار محتوى لأسبوع كامل عن [مجالك]. كل فكرة: الهوك في سطر + الفكرة + الشكل (ريلز/كاروسيل/ستوري) + أفضل وقت نشر."><b>أفكار أسبوع كامل</b><span>٧ أفكار بشكلها ووقتها</span></button>
-    </div>
     <div class="catpick">
       <div class="catlbl">نوع طلبك؟ (اختياري — بنسجل النوع بس)</div>
       <div class="catchips" id="catChips">
@@ -219,6 +215,14 @@
         <button data-cat="سؤال عام">سؤال عام</button>
         <button data-cat="حاجة تانية">حاجة تانية</button>
       </div>
+    </div>
+
+    <div class="sugs">
+      <button data-s="اكتبلي سكريبت ريلز ٣٠ ثانية بالمصري عن [موضوعك]. أول ٣ ثواني جملة توقف السكرول، وبعدها ٣ نقاط قيمة سريعة، وآخر ٣ ثواني دعوة للمتابعة، و٧ هاشتاجات في الآخر."><b>سكريبت ريلز ٣٠ ثانية</b><span>جاهز للتصوير، بالهاشتاجات</span></button>
+      <button data-s="اكتبلي ٣ نسخ كابشن لبوست انستجرام عن [موضوعك]: واحدة قصيرة، وواحدة على شكل حكاية، وواحدة بسؤال للجمهور. كل واحدة تنتهي بـ١٠ هاشتاجات."><b>٣ كابشنات لبوست</b><span>قصير + حكاية + سؤال</span></button>
+      <button data-s="عندي فكرة: [فكرتك]. طلّعلي منها ٣ زوايا مختلفة، واختار أحسن واحدة وقلّي ليه، واكتب أول سطر لكل زاوية."><b>عندي فكرة</b><span>طلّع منها ٣ زوايا</span></button>
+      <button data-s="إديني ٧ أفكار محتوى لأسبوع كامل عن [مجالك]. كل فكرة: الهوك في سطر + الفكرة + الشكل (ريلز/كاروسيل/ستوري) + أفضل وقت نشر."><b>أفكار أسبوع كامل</b><span>٧ أفكار بشكلها ووقتها</span></button>
+    </div>
     </div>
 
     <div class="keycard" id="keyCard">
