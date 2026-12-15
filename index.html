@@ -117,6 +117,15 @@
   .msg.e{align-self:center;max-width:100%}
   .msg.e .bub{background:#2a1010;border:1px solid #5c2020;color:#ffb3b3;font-size:14px;border-radius:14px}
   .msg .time{font-size:11.5px;color:var(--dim);padding:0 6px}
+  .mdP{margin:2px 0}
+  .mdSp{height:9px}
+  .mdH{font-weight:700;margin:9px 0 4px;line-height:1.6}
+  .mdH1{font-size:19px}
+  .mdH2{font-size:17px}
+  .mdH3{font-size:15.5px}
+  .mdLi{position:relative;padding-inline-start:17px;margin:3px 0}
+  .mdLi::before{content:'•';position:absolute;inset-inline-start:2px;top:0;color:var(--acc);font-weight:700}
+  .bub strong{font-weight:700;color:#fff}
   .msg img.att{max-width:200px;border-radius:14px;display:block}
   .msg .acts{display:flex;gap:14px;padding:2px 6px 0}
   .msg .acts button{background:none;border:0;color:var(--acc2);font-family:inherit;font-size:12.5px;cursor:pointer;padding:0}
@@ -455,6 +464,33 @@ function persist(){
   saveChats(a.slice(0,40));
 }
 
+function inlineMd(str){
+  const out=document.createDocumentFragment();
+  String(str||'').split(/(\*\*[^*]+\*\*)/g).forEach(part=>{
+    const m=/^\*\*([^*]+)\*\*$/.exec(part);
+    if(m){ const b=document.createElement('strong'); b.textContent=m[1]; out.appendChild(b); }
+    else if(part) out.appendChild(document.createTextNode(part));
+  });
+  return out;
+}
+function fmt(text){
+  const frag=document.createDocumentFragment();
+  String(text||'').split('\n').forEach(raw=>{
+    const line=raw.replace(/\s+$/,'');
+    let m;
+    if((m=/^\s{0,3}(#{1,3})\s+(.+)$/.exec(line))){
+      const d=document.createElement('div'); d.className='mdH mdH'+m[1].length; d.appendChild(inlineMd(m[2])); frag.appendChild(d);
+    } else if((m=/^\s*[-*•]\s+(.+)$/.exec(line))){
+      const d=document.createElement('div'); d.className='mdLi'; d.appendChild(inlineMd(m[1])); frag.appendChild(d);
+    } else if(!line.trim()){
+      const d=document.createElement('div'); d.className='mdSp'; frag.appendChild(d);
+    } else {
+      const d=document.createElement('div'); d.className='mdP'; d.appendChild(inlineMd(line)); frag.appendChild(d);
+    }
+  });
+  return frag;
+}
+
 function render(){
   const box=$('msgs'); box.innerHTML=''; nodes=[];
   msgs.forEach((m,i)=>{
@@ -462,7 +498,7 @@ function render(){
     w.className='msg '+(m.r==='u'?'u':m.r==='a'?'a':'e');
     const b=document.createElement('div'); b.className='bub';
     if(m.img){ const im=document.createElement('img'); im.className='att'; im.src=m.img; b.appendChild(im); }
-    const t=document.createElement('div'); t.className='body'; t.textContent=m.t; b.appendChild(t);
+    const t=document.createElement('div'); t.className='body'; t.appendChild(fmt(m.t)); b.appendChild(t);
     w.appendChild(b);
     const tm=document.createElement('div'); tm.className='time'; tm.textContent=clock(m.ts); w.appendChild(tm);
     if(m.r==='a'&&i===msgs.length-1&&!busy&&m.t){
@@ -479,8 +515,11 @@ function render(){
 
 function paint(i){
   const n=nodes[i]; if(!n) return;
-  n.body.textContent=msgs[i].t;
-  if(busy&&i===msgs.length-1){ const c=document.createElement('span'); c.className='cursor'; n.body.appendChild(c); }
+  const live=busy&&i===msgs.length-1;
+  n.body.textContent='';
+  if(live){ n.body.appendChild(document.createTextNode(msgs[i].t)); }
+  else { n.body.appendChild(fmt(msgs[i].t)); }
+  if(live){ const c=document.createElement('span'); c.className='cursor'; n.body.appendChild(c); }
 }
 
 function twStart(i){ twIdx=i; twTarget=''; twShown=0; if(twTimer){clearInterval(twTimer);twTimer=null;} }
