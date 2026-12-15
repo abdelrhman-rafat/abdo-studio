@@ -124,7 +124,14 @@
   .welcome .hello{font-size:14px;color:var(--dim)}
   .welcome h1{font-size:24px;line-height:1.4;margin:6px 0 8px;font-weight:800}
   .welcome .sub{font-size:15px;color:var(--dim);line-height:1.8;margin:0 0 16px}
-  .logline{font-size:12.5px;color:var(--dim);margin:0 0 14px;opacity:.85}
+  .logline{font-size:12.5px;color:var(--dim);margin:0 0 14px;opacity:.85;line-height:1.9}
+  .retention{font-size:12px;opacity:.9}
+  .catpick{margin-top:14px}
+  .catlbl{font-size:12.5px;color:var(--dim);margin-bottom:7px}
+  .catchips{display:flex;flex-wrap:wrap;gap:7px}
+  .catchips button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:999px;
+    padding:7px 13px;font-family:inherit;font-size:13px;cursor:pointer}
+  .catchips button.on{border-color:var(--acc);color:var(--acc)}
   .sugs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .sugs button{display:flex;flex-direction:column;gap:4px;text-align:right;background:var(--panel);
     border:1px solid var(--line);color:var(--txt);border-radius:16px;padding:13px 14px;font-family:inherit;cursor:pointer}
@@ -195,12 +202,23 @@
     <div class="hello">أهلاً 👋</div>
     <h1>عايز تعمل إيه النهاردة؟</h1>
     <p class="sub">اكتب فكرة، اسأل سؤال، أو اختار من اللي تحت. المساعد بيرد بالمصري ويسألك لو محتاج توضيح.</p>
-    <p class="logline">بنسجل مين دخل وطلب إيه بشكل مختصر — مش بنسجل كلامكم.</p>
+    <p class="logline">بنسجل عدد الزوار وطبيعة الطلبات بشكل مختصر — مش بنسجل كلامكم.<br><span class="retention">السجل بيتشال بعد ٣٠ يوم.</span></p>
     <div class="sugs">
       <button data-s="اكتبلي سكريبت ريلز ٣٠ ثانية بالمصري عن [موضوعك]. أول ٣ ثواني جملة توقف السكرول، وبعدها ٣ نقاط قيمة سريعة، وآخر ٣ ثواني دعوة للمتابعة، و٧ هاشتاجات في الآخر."><b>سكريبت ريلز ٣٠ ثانية</b><span>جاهز للتصوير، بالهاشتاجات</span></button>
       <button data-s="اكتبلي ٣ نسخ كابشن لبوست انستجرام عن [موضوعك]: واحدة قصيرة، وواحدة على شكل حكاية، وواحدة بسؤال للجمهور. كل واحدة تنتهي بـ١٠ هاشتاجات."><b>٣ كابشنات لبوست</b><span>قصير + حكاية + سؤال</span></button>
       <button data-s="عندي فكرة: [فكرتك]. طلّعلي منها ٣ زوايا مختلفة، واختار أحسن واحدة وقلّي ليه، واكتب أول سطر لكل زاوية."><b>عندي فكرة</b><span>طلّع منها ٣ زوايا</span></button>
       <button data-s="إديني ٧ أفكار محتوى لأسبوع كامل عن [مجالك]. كل فكرة: الهوك في سطر + الفكرة + الشكل (ريلز/كاروسيل/ستوري) + أفضل وقت نشر."><b>أفكار أسبوع كامل</b><span>٧ أفكار بشكلها ووقتها</span></button>
+    </div>
+    <div class="catpick">
+      <div class="catlbl">نوع طلبك؟ (اختياري — بنسجل النوع بس)</div>
+      <div class="catchips" id="catChips">
+        <button data-cat="سكريبت">سكريبت</button>
+        <button data-cat="كابشن">كابشن</button>
+        <button data-cat="أفكار">أفكار</button>
+        <button data-cat="صورة">صورة</button>
+        <button data-cat="سؤال عام">سؤال عام</button>
+        <button data-cat="حاجة تانية">حاجة تانية</button>
+      </div>
     </div>
 
     <div class="keycard" id="keyCard">
@@ -250,7 +268,7 @@
         <br>١) <b>نص وسكريبت وكابشن</b> — Gemini API من Google AI Studio (مفتاح مجاني من غير كارت).
         <br>٢) <b>صور</b> — Pollinations (من غير مفتاح، صورة كل ٤٥ ثانية) أو Cloudflare Workers AI.
         <br>٣) <b>صوت مصري</b> — edge-tts (مجاني، من غير مفتاح).
-        <br>٤) <b>مونتاج</b> — CapCut على الموبايل (فيه نسخة مجانية)، أو خط إنتاج الفيديو في تاب الاستوديو.
+        <br>٤) <b>مونتاج</b> — CapCut على الموبايل (فيه نسخة مجانية)، أو تشغيل السكريبت على جهازك (الخطوات في الاستوديو).
         <br>الأرقام بتتغير كل شوية، فجنب كل أداة تحت فيه لينك المصدر الرسمي — افتحه قبل ما تعتمد على رقم.</p>
     </div>
     <div class="card">
@@ -265,35 +283,18 @@
   <!-- ===================== استوديو ===================== -->
   <section class="panel" id="panel-studio">
     <div class="card">
-      <h2>خط إنتاج الفيديو — شغال على جيت هاب</h2>
-      <p class="muted">فكرة → سكريبت → صوت مصري → صور → فيديو ١٠٨٠×١٩٢٠. التشغيل من GitHub Actions (مجاني على الريبو العام)، مش من جهازك ومش من المتصفح.</p>
-      <p class="muted">١) اضغط الزرار تحت → ٢) «Run workflow» → ٣) اكتب الفكرة (وعدد المشاهد لو عايز) → ٤) «Run workflow» → ٥) استنى حوالي ٦ دقايق → ٦) الفيديو بينزل في Releases.</p>
-      <p class="muted">١) اعمل Fork للريبو من <a href="https://github.com/abdelrhman-rafat/abdo-studio" target="_blank" rel="noopener">صفحة المشروع</a> → ٢) من تاب Actions في نسختك فعّل الـworkflows → ٣) اختار «اعمل فيديو» → ٤) «Run workflow» واكتب الفكرة → ٥) استنى حوالي ٦ دقايق → ٦) الفيديو بينزل في Releases بتاعت نسختك.</p>
-      <p class="muted" style="margin-top:10px">الـworkflow بيشتغل على حسابك انت بعد الـFork، مش على حساب حد تاني — والتشغيل مجاني على الريبو العام.</p>
-    </div>
-    <div class="card">
-      <h2>قبل ما تضغط Run — تشيك ليست</h2>
-      <p class="muted">□ عندك حساب جيت هاب (مجاني).
-        <br>□ عملت Fork للريبو وفعّلت Actions في نسختك (تاب Actions → «I understand my workflows, go ahead»).
-        <br>□ الفكرة مكتوبة في سطر واحد واضح — مثال: «٣ أخطاء بتخلي الموبايل يبوظ بدري».
-        <br>□ فاضي لك ١٠ دقايق: الصور لوحدها بتاخد ~٥ دقايق بسبب حد الصورة كل ٤٥ ثانية.
-        <br>□ عارف إن النتيجة ١٠٨٠×١٩٢٠ (تيك توك/ريلز/شورتس) — مش فيديو أفقي ليوتيوب.</p>
+      <h2>خط إنتاج الفيديو — مش متاح دلوقتي</h2>
+      <p class="muted">الزرار اللي كان بيشغّل الفيديو على جيت هاب مش شغال في النسخة دي. لحد ما تشغيلة كاملة تنجح على الريبو الحالي، مش هنقول إنه جاهز.</p>
+      <p class="muted">اللي شغال دلوقتي: الشات والدليل والاستوديو ده نفسه (تشغيل على جهازك من تحت). أول ما التشغيل ينجح هتلاقي هنا الزرار والخطوات.</p>
     </div>
     <div class="card">
       <h2>إيه اللي هيطلع في الآخر، وبعدها تعمل إيه</h2>
       <p class="muted">ملف MP4 طوله ٣٠–٧٠ ثانية: صور بحركة زوم، صوت مصري، وترجمة عربية محروقة على الفيديو.</p>
-      <p class="muted">بعد ما ينزل من Releases: نزّله على الموبايل، اتفرج عليه مرة كاملة بالصوت قبل أي حاجة، وبعدها ارفعه على تيك توك/ريلز/شورتس.
+      <p class="muted">ده ناتج التشغيل المحلي (الكارت اللي تحت). بعد ما يطلع: اتفرج عليه مرة كاملة بالصوت قبل أي حاجة، وبعدها ارفعه على تيك توك/ريلز/شورتس.
         الكابشن والهاشتاجات اكتبهم من تاب الشات قبل الرفع — مش لازم تكتبهم بإيدك.</p>
     </div>
     <div class="card">
-      <h2>لو الفيديو فشل</h2>
-      <p class="muted">• <b>402 FREE_LIMIT</b> من Pollinations = عدّيت حد صورة كل ٤٥ ثانية. استنى شوية وجرّب تاني، أو قلّل عدد المشاهد.
-        <br>• <b>الصوت مطلعش</b> = edge-tts مش API رسمي وممكن يقف؛ الكود بيقع على gTTS لوحده، ولو الاتنين فشلوا جرّب بعد شوية.
-        <br>• <b>الـworkflow مش بيبدأ</b> = Actions مقفول في نسختك؛ افتح تاب Actions وفعّله الأول.
-        <br>• <b>الصور مش على الموضوع</b> = الفكرة محتاجة وصف أدق؛ اكتب الفكرة ومعاها المشهد اللي انت متخيله.</p>
-    </div>
-    <div class="card">
-      <h2>الحقايق اللي لازم تعرفها</h2>
+      <h2>حقايق لازم تعرفها</h2>
       <p class="muted note">مفيش API مجاني لتوليد فيديو متحرك بالذكاء الاصطناعي. اللي موجود: واجهات ويب بحصة يومية (Google Flow ٥٠ كريديت/يوم، Dreamina ١٢٠/يوم)،
         وHugging Face Spaces بحصة مجهولة صغيرة جدًا بتخلص بعد كام محاولة. مفيش كارت شاشة مجاني على GitHub Actions.</p>
       <p class="muted">عشان كده النسخة الحالية بتعمل حركة كين برنز (زوم وحركة على الصور) — وهي الطريقة الوحيدة المتاحة مجانًا دلوقتي —
@@ -560,7 +561,6 @@ async function send(){
   const t=$('prompt').value.trim();
   if(!t&&!imgData) return;
   msgs.push({r:'u',t:t||'[صورة]',img:imgData,ts:Date.now()});
-  logEvent('msg',briefOf(t));
   $('prompt').value=''; autoGrow(); clearImg(); toggleSend(); render(); persist(); scrollBottom(true);
   await run();
 }
@@ -675,16 +675,30 @@ $('rmImg').onclick=clearImg;
 const LOG_ENDPOINT='';   /* TODO: رابط Apps Script بعد ما يتعمل */
 const VIDK='studio_vid';
 function visitorId(){ let v=localStorage.getItem(VIDK); if(!v){ v='v'+Math.random().toString(36).slice(2,10); localStorage.setItem(VIDK,v); } return v; }
-function briefOf(t){ return String(t||'').trim().split(/\s+/).slice(0,6).join(' ').slice(0,60); }
-function logEvent(kind,brief){
+function logEvent(kind){
   if(!LOG_ENDPOINT) return;
   try{
     const now=new Date().toISOString();
     fetch(LOG_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({ts:now,last:now,brief:String(brief||'').slice(0,60),kind:String(kind||'visit'),vid:visitorId()}),
+      body:JSON.stringify({ts:now,last:now,kind:String(kind||'visit'),vid:visitorId()}),
       keepalive:true}).catch(()=>{});
   }catch(e){}
 }
+
+/* اختيار نوع الطلب — من قائمة جاهزة بس، مفيش كتابة حرة */
+const CATMAP={'سكريبت':'script','كابشن':'caption','أفكار':'ideas','صورة':'image','سؤال عام':'question','حاجة تانية':'other'};
+(function(){
+  const chips=$('catChips'); if(!chips) return;
+  chips.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-cat]'); if(!b) return;
+    const cat=b.getAttribute('data-cat');
+    if(b.classList.contains('on')) return;
+    chips.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    try{ localStorage.setItem('studio_cat',cat); }catch(_){}
+    logEvent(CATMAP[cat]||'other');
+  });
+})();
 
 (function(){
   $('composer').addEventListener('submit',e=>{ e.preventDefault(); send(); });
@@ -696,7 +710,7 @@ function logEvent(kind,brief){
   $('clearKeyBtn').onclick=()=>{ if(confirm('تمسح المفتاح من المتصفح؟')){ localStorage.removeItem(K); key=''; $('keyCard').style.display='block'; $('prompt').disabled=true; toggleSend(); setKeyStatus('المفتاح اتشال.',true); $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); } };
   $('clearAll').onclick=()=>{ if(confirm('تمسح كل المحادثات المحفوظة؟ مش هينفع ترجعها.')){ localStorage.removeItem(CK); msgs=[]; newChat(false); drawChatList(); } };
   autoGrow(); clearImg(); toggleSend(); render();
-  logEvent('visit','');
+  logEvent('visit');
   if(key) start(key,false);
 })();
 
