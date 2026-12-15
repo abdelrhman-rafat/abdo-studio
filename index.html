@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ستوديو المحتوى — شات ودليل المجاني</title>
-<meta name="description" content="شات بالعربي بمفتاح Gemini المجاني بتاعك، ودليل محدّث للأدوات المجانية اللي بتعمل نص وصور وفيديو وصوت.">
+<meta name="description" content="شات بالعربي يشتغل على طول من غير مفتاح ولا حساب، ودليل محدّث للأدوات المجانية اللي بتعمل نص وصور وفيديو وصوت.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -223,23 +223,11 @@
     </div>
     </div>
 
-    <div class="keycard" id="keyCard">
-      <div class="kcTitle">مفتاح واحد وتبدأ</div>
-      <p class="kcText">الشات بيكلم موديل جوجل من متصفحك انت، عشان كده محتاج مفتاح Gemini بتاعك. مجاني من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> — بحساب جوجل، من غير كارت، دقيقة واحدة.</p>
-      <p class="kcNote">المفتاح بيتحفظ في المتصفح ده بس، ومش بيتبعت لأي سيرفر غير جوجل. مفيش تسجيل ولا حساب عندنا، وتقدر تشيله في أي وقت.</p>
-      <div class="kcRow">
-        <input id="key" type="password" dir="ltr" placeholder="AIza..." autocomplete="off" spellcheck="false">
-        <button class="btn" id="saveKey">احفظ وابدأ</button>
-      </div>
-      <p class="kcStatus" id="keyStatus"></p>
-    </div>
   </div>
 </main>
 
 <form class="composer" id="composer">
-  <div class="attachRow" id="attachRow" style="display:none"><img id="thumb" alt="الصورة اللي هتتبعت"><button type="button" class="icobtn sm" id="rmImg">✕</button></div>
   <div class="bar">
-    <button type="button" class="icobtn" id="imgBtn" aria-label="إرفاق صورة">📎</button>
     <textarea id="prompt" rows="1" placeholder="اكتب رسالتك…" disabled></textarea>
     <button type="button" class="icobtn" id="micBtn" aria-label="إدخال بالصوت" style="display:none">🎤</button>
     <button type="submit" class="sendBtn" id="send" disabled aria-label="ابعت">➤</button>
@@ -254,8 +242,7 @@
   <button class="dItem" data-open="guide">دليل المجاني</button>
   <button class="dItem" data-open="studio">الاستوديو</button>
   <button class="dItem" data-open="faq">الأسئلة</button>
-  <button class="dItem" id="clearKeyBtn">امسح المفتاح من الجهاز</button>
-  <div class="drawerFoot">مفيش تسجيل دخول. مفتاحك في متصفحك بس.</div>
+  <div class="drawerFoot">مفيش تسجيل دخول ولا مفتاح. افتح واتكلم على طول.</div>
 </aside>
 
 <div class="sheet" id="sheet">
@@ -267,7 +254,7 @@
     <div class="card">
       <h2>أرخص مسار تبدأ بيه النهاردة</h2>
       <p class="muted">لو أول مرة ومش عايز تدفع حاجة:
-        <br>١) <b>نص وسكريبت وكابشن</b> — Gemini API من Google AI Studio (مفتاح مجاني من غير كارت).
+        <br>١) <b>نص وسكريبت وكابشن</b> — الشات هنا نفسه (من غير مفتاح)، ولو عايز مفتاحك: Gemini API من Google AI Studio.
         <br>٢) <b>صور</b> — Pollinations (من غير مفتاح، صورة كل ٤٥ ثانية) أو Cloudflare Workers AI.
         <br>٣) <b>صوت مصري</b> — edge-tts (مجاني، من غير مفتاح).
         <br>٤) <b>مونتاج</b> — CapCut على الموبايل (فيه نسخة مجانية)، أو تشغيل السكريبت على جهازك (الخطوات في الاستوديو).
@@ -312,10 +299,10 @@
   <section class="panel" id="panel-faq">
     <div class="card">
       <h2>أسئلة شائعة</h2>
-      <p class="muted"><b>الموقع مجاني؟ مين بيدفع؟</b><br>مفيش أي دفع ولا اشتراك. الشات بيستخدم مفتاحك المجاني من جوجل، وباقي الأدوات في الدليل ليها حصص مجانية من الشركات نفسها.</p>
-      <p class="muted"><b>مفتاحي بيروح فين؟</b><br>بيتخزن في متصفحك انت (localStorage) ومش بيتبعت لأي سيرفر — المتصفح بيكلم جوجل على طول. زرار «امسح المفتاح» بيشيله، ولو حسيت إنه اتسرب امسحه من AI Studio واعمل واحد جديد.</p>
+      <p class="muted"><b>الموقع مجاني؟ مين بيدفع؟</b><br>مفيش أي دفع ولا اشتراك ولا مفتاح. الشات بيرد من خدمة AI مجانية على النت (Pollinations وfree.ai)، وباقي الأدوات في الدليل ليها حصص مجانية من الشركات نفسها.</p>
+      <p class="muted"><b>محتاج مفتاح أو حساب؟</b><br>لأ. افتح الصفحة واكتب — مفيش مفتاح ولا تسجيل ولا كارت. رسايلك بتروح لخدمة AI مجانية على النت عشان ترد عليك، ومفيش حد بيسجلها عندنا.</p>
       <p class="muted"><b>ليه الفيديو مش متحرك زي Flow؟</b><br>لأن مفيش API مجاني لتوليد فيديو متحرك. الحركة في الاستوديو زوم على صور ثابتة (كين برنز). التوليد الحقيقي مجانًا موجود في واجهات ويب بحصة يومية — بتعملها بإيدك وتنزّل المقاطع.</p>
-      <p class="muted"><b>بيشتغل من الموبايل؟</b><br>أيوه، الموقع معمول للموبايل الأول. المفتاح بيتخزن في متصفح الموبايل؛ لو غيّرت المتصفح هتحتاج تلصقه تاني.</p>
+      <p class="muted"><b>بيشتغل من الموبايل؟</b><br>أيوه، الموقع معمول للموبايل الأول. محادثاتك بتتحفظ في المتصفح اللي بتستخدمه بس.</p>
       <p class="muted"><b>الحصة خلصت، أعمل إيه؟</b><br>كل أداة ليها وقت رجوع (يومي غالبًا). جنب كل بند في الدليل فيه لينك المصدر تقرأ منه الحد الحالي.</p>
       <p class="muted"><b>مش عارف أكتب إيه في الشات؟</b><br>في الشات فيه أزرار جاهزة (ريلز، كابشن، سكريبت، أفكار أسبوع، زوايا لفكرة). بتكتبلك الطلب بدالك — غيّر اللي بين القوسين [ ] لموضوعك وبس.</p>
       <p class="muted"><b>النتيجة طلعت ضعيفة؟</b><br>متسيبش الرد الأول. اطلب تعديل محدد: «خلّيه أقصر»، «غيّر اللهجة للمصري»، «اعمل ٣ نسخ مختلفة»، «اكتبه كأنك بتشرح لطفل ١٢ سنة». التعديل المحدد بيجيب نتيجة أحسن بكتير من «مش عاجبني».</p>
@@ -350,7 +337,7 @@
 /* ---------------- بيانات دليل المجاني ---------------- */
 const V = '١٣ ديسمبر ٢٠٢٦';
 const GUIDE = [
- {n:'Google AI Studio — Gemini API', c:'نص', q:'مجاني من غير كارت. موديلات Flash مسجّلة «Free of charge» في جدول الأسعار الرسمي (Gemini 3.8 Flash و3.6 Flash)، والحدود لكل موديل (طلبات/دقيقة وطلبات/يوم) في صفحة Rate limits.', card:'لأ', u:'https://aistudio.google.com/apikey', s:'https://aistudio.google.com/docs/pricing', note:'ده المفتاح اللي الشات هنا بيستخدمه.'},
+ {n:'Google AI Studio — Gemini API', c:'نص', q:'مجاني من غير كارت. موديلات Flash مسجّلة «Free of charge» في جدول الأسعار الرسمي (Gemini 3.8 Flash و3.6 Flash)، والحدود لكل موديل (طلبات/دقيقة وطلبات/يوم) في صفحة Rate limits.', card:'لأ', u:'https://aistudio.google.com/apikey', s:'https://aistudio.google.com/docs/pricing', note:'الشات هنا مش محتاج مفتاح — بيشتغل على طول.'},
  {n:'OpenRouter (موديلات :free)', c:'نص', q:'٢٠ طلب/دقيقة، و٥٠ طلب/يوم. لو شحنت ١٠ دولار مرة واحدة في أي وقت، الحد اليومي بيبقى ١٠٠٠ طلب.', card:'لأ', u:'https://openrouter.ai/keys', s:'https://openrouter.ai/docs/api-reference/limits', note:'مفتاح واحد يشغّل موديلات كتير، بس الموديلات المجانية بتبقى أبطأ وممكن تتغير.'},
  {n:'Cloudflare Workers AI', c:'نص', q:'١٠٬٠٠٠ نيورون كل يوم مجانًا (الحصة بتغطي نص وصور كمان). بعض الموديلات الجديدة بقت محتاجة بطاقة، فشوف الموديل قبل ما تعتمد عليه.', card:'لأ', u:'https://dash.cloudflare.com/sign-up', s:'https://developers.cloudflare.com/workers-ai/platform/pricing/', note:''},
  {n:'Cohere (مفتاح Trial)', c:'نص', q:'١٠٠٠ نداء في الشهر، ٢٠ طلب/دقيقة. المفتاح التجريبي مجاني من صفحة الـ API keys.', card:'لأ', u:'https://dashboard.cohere.com/api-keys', s:'https://docs.cohere.com/docs/rate-limits', note:''},
@@ -422,8 +409,11 @@ drawGuide();
 
 /* ---------------- الشات ---------------- */
 const $=id=>document.getElementById(id);
-const K='studio_gemini_key', LK='studio_gemini_len', CK='studio_chats', MK='studio_gemini_model';
-const API='https://generativelanguage.googleapis.com/v1beta/models/';
+const LK='studio_len', CK='studio_chats';
+const PROVIDERS=[
+  {name:'free.ai', url:'https://api.free.ai/v1/chat/completions', model:'qwen25-vl'},
+  {name:'pollinations', url:'https://text.pollinations.ai/openai', model:'openai-fast'}
+];
 const SYS=`انت مساعد شغل مصري اسمه «ستوديو». بتتكلم عامية مصرية بسيطة زي حد شاطر بيساعد صاحبه، مش فصحى ولا كلام منمّق.
 قواعدك:
 ١) لو الطلب ناقص ومحتاج معلومة عشان تنفّذه صح، اسأل سؤال واحد بس، قصير ومحدد، واستنى الرد. متسألش تلات أسئلة مرة واحدة.
@@ -436,21 +426,21 @@ const SYS=`انت مساعد شغل مصري اسمه «ستوديو». بتتك
 const LEN={s:'\n\nالمستخدم طالب رد قصير: أقصى ٦ سطور، من غير مقدمات.',m:'\n\nخليك متوسط: من غير حشو ومن غير اختصار مخل.',l:'\n\nالمستخدم طالب رد مفصّل: فصّل وضيف أمثلة وخطوات.'};
 const clock=ts=>new Date(ts||Date.now()).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
 
-function apiError(st){
-  if(st===400) return 'المفتاح مش مقبول. اتأكد إنك نسخته كامل من AI Studio وجرّب تاني.';
-  if(st===401||st===403) return 'المفتاح ده مالوش صلاحية. اعمل مفتاح جديد من AI Studio وجرّب.';
-  if(st===404) return 'الموديل ده مش متاح على مفتاحك. جرّب تاني بعد شوية.';
-  if(st===429) return 'خلصت الحصة المجانية للمفتاح ده دلوقتي. استنى شوية (الحصة بترجع كل يوم) أو جرّب مفتاح تاني.';
-  if(st>=500) return 'السيرفر عند جوجل فيه مشكلة دلوقتي. جرّب تاني بعد دقيقة.';
-  return 'حصلت مشكلة من السيرفر ('+st+'). جرّب تاني.';
+function friendly(e){
+  const st=e&&e.status;
+  if(st===402||st===429){
+    const r=parseInt(e.retry,10);
+    return 'الخدمة المجانية مشغولة دلوقتي'+(r>0?' — استنى حوالي '+r+' ثانية وجرّب تاني.':' — استنى شوية وجرّب تاني.');
+  }
+  if(st===413) return 'الرسالة طويلة أوي. قصّرها شوية وجرّب.';
+  if(navigator.onLine===false) return 'مفيش نت. اتأكد من الاتصال وجرّب تاني.';
+  return 'مش قادر أوصل للخدمة دلوقتي. جرّب تاني بعد شوية.';
 }
 
-let key=localStorage.getItem(K)||'';
-let msgs=[], nodes=[], curId=null, imgData=null, imgMime=null, busy=false, modelMap={fast:'',best:''};
+let msgs=[], nodes=[], curId=null, busy=false;
 let twTimer=null, twTarget='', twShown=0, twIdx=-1;
 
 function setStatus(t,ok){ const e=$('status'); if(!e)return; e.textContent=t||''; e.style.color=ok?'#3ddc97':'#ff8f8f'; }
-function setKeyStatus(t,ok){ const e=$('keyStatus'); if(!e)return; e.textContent=t||''; e.style.color=ok?'#3ddc97':'#ff8f8f'; }
 function atBottom(){ const c=$('chat'); return c.scrollHeight-c.scrollTop-c.clientHeight<160; }
 function scrollBottom(force){ const c=$('chat'); if(force||atBottom()) c.scrollTop=c.scrollHeight; }
 
@@ -505,45 +495,52 @@ function twFlush(){
   if(twTimer){ clearInterval(twTimer); twTimer=null; }
   if(twIdx>=0&&twTarget){ twShown=twTarget.length; msgs[twIdx].t=twTarget; paint(twIdx); }
 }
-function buildContents(){
-  const out=[];
+function buildMessages(sys){
+  const out=[{role:'system',content:sys}];
   msgs.forEach(m=>{
-    if(m.r==='e') return;
-    if(m.r==='a'&&!m.t) return;
-    const parts=[];
-    if(m.t) parts.push({text:m.t});
-    if(m.img) parts.push({inline_data:{mime_type:imgMime||'image/jpeg',data:m.img.split(',')[1]}});
-    if(parts.length) out.push({role:m.r==='u'?'user':'model',parts});
+    if(m.r==='e'||!m.t) return;
+    out.push({role:m.r==='u'?'user':'assistant',content:m.t});
   });
   return out;
 }
 
-async function loadModels(k){
-  const r=await fetch(API+'?key='+encodeURIComponent(k)+'&pageSize=200');
-  if(!r.ok) throw new Error(apiError(r.status));
-  const j=await r.json();
-  const names=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent'))
-    .map(m=>String(m.name||'').replace('models/','')).filter(Boolean);
-  if(!names.length) throw new Error('المفتاح شغال بس مفيش موديلات متاحة عليه. جرّب مفتاح تاني.');
-  const fast=names.find(n=>/flash/i.test(n)&&!/lite/i.test(n))||names.find(n=>/flash/i.test(n))||names[0];
-  const best=names.find(n=>/pro/i.test(n))||fast;
-  return {fast:fast,best:best};
+function boot(){
+  $('prompt').disabled=false;
+  const last=chats()[0];
+  if(last&&last.msgs&&last.msgs.length){ curId=last.id; msgs=last.msgs.map(m=>({r:m.r,t:m.t,ts:m.ts,img:null})); }
+  else newChat(false);
+  render(); scrollBottom(true); toggleSend();
 }
 
-function unlock(){ $('keyCard').style.display='none'; $('prompt').disabled=false; }
-
-async function start(k,save){
-  setKeyStatus('بنجرّب المفتاح…',true);
+async function callProvider(p,body,onText){
+  const ac=new AbortController();
+  const to=setTimeout(()=>ac.abort(),80000);
   try{
-    const mm=await loadModels(k);
-    key=k; modelMap=mm;
-    if(save!==false) localStorage.setItem(K,k);
-    unlock();
-    const last=chats()[0];
-    if(last&&last.msgs&&last.msgs.length){ curId=last.id; msgs=last.msgs.map(m=>({r:m.r,t:m.t,ts:m.ts,img:null})); }
-    else newChat(false);
-    render(); scrollBottom(true);
-  }catch(e){ setKeyStatus(e.message||'المفتاح مش شغال. جرّب تاني.',false); }
+    const res=await fetch(p.url,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(Object.assign({model:p.model,stream:true},body)),signal:ac.signal});
+    if(!res.ok){
+      let j=null; try{ j=await res.json(); }catch(_){}
+      const e=new Error((j&&j.error&&(j.error.message||j.error.code))||('HTTP '+res.status));
+      e.status=res.status; e.retry=res.headers.get('retry-after')||(j&&j.retry_after);
+      throw e;
+    }
+    const reader=res.body.getReader(), dec=new TextDecoder(); let buf='';
+    for(;;){
+      const st=await reader.read(); if(st.done) break;
+      buf+=dec.decode(st.value,{stream:true});
+      let i;
+      while((i=buf.indexOf('\n'))>=0){
+        const line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+        if(!line.startsWith('data:')) continue;
+        const pl=line.slice(5).trim(); if(!pl||pl==='[DONE]') continue;
+        let j; try{ j=JSON.parse(pl); }catch(_){ continue; }
+        if(j.error) throw new Error(j.error.message||'error');
+        const ch=(j.choices||[])[0]||{};
+        const piece=(ch.delta&&ch.delta.content)||'';
+        if(piece) onText(piece);
+      }
+    }
+  } finally { clearTimeout(to); }
 }
 
 function newChat(close){
@@ -559,11 +556,11 @@ function regen(){
 }
 
 async function send(){
-  if(busy||!key) return;
+  if(busy) return;
   const t=$('prompt').value.trim();
-  if(!t&&!imgData) return;
-  msgs.push({r:'u',t:t||'[صورة]',img:imgData,ts:Date.now()});
-  $('prompt').value=''; autoGrow(); clearImg(); toggleSend(); render(); persist(); scrollBottom(true);
+  if(!t) return;
+  msgs.push({r:'u',t:t,ts:Date.now()});
+  $('prompt').value=''; autoGrow(); toggleSend(); render(); persist(); scrollBottom(true);
   await run();
 }
 
@@ -573,38 +570,21 @@ async function run(){
   const idx=msgs.length-1;
   render(); paint(idx); scrollBottom(true);
   twStart(idx);
-  try{
-    const model=modelMap.fast;
-    const len=localStorage.getItem(LK)||'m';
-    const body={ systemInstruction:{parts:[{text:SYS+(LEN[len]||LEN.m)}]},
-      contents:buildContents(),
-      generationConfig:{temperature:0.85,maxOutputTokens:len==='s'?500:(len==='l'?3200:1400)} };
-    const url=API+encodeURIComponent(model)+':streamGenerateContent?alt=sse&key='+encodeURIComponent(key);
-    const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(!res.ok) throw new Error(apiError(res.status));
-    const reader=res.body.getReader(), dec=new TextDecoder();
-    let buf='';
-    for(;;){
-      const st=await reader.read(); if(st.done) break;
-      buf+=dec.decode(st.value,{stream:true});
-      let i;
-      while((i=buf.indexOf('\n'))>=0){
-        const line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
-        if(!line.startsWith('data:')) continue;
-        const p=line.slice(5).trim(); if(!p||p==='[DONE]') continue;
-        let j; try{j=JSON.parse(p)}catch(e){continue}
-        if(j.promptFeedback&&j.promptFeedback.blockReason){ twAdd('مش قادر أرد على الطلب ده. جرّب تصيغه بشكل تاني.'); }
-        const cand=(j.candidates||[])[0];
-        const parts=(cand&&cand.content&&cand.content.parts)||[];
-        const piece=parts.map(x=>x.text||'').join('');
-        if(piece) twAdd(piece);
-      }
-    }
-    if(!twTarget) twAdd('مفيش رد رجع. جرّب تاني.');
-  }catch(e){
-    if(twTimer){clearInterval(twTimer);twTimer=null;}
-    msgs[idx]={r:'e',t:(navigator.onLine===false)?'مفيش نت. اتأكد من الاتصال وجرّب تاني.':(e.message||'حصلت مشكلة. جرّب تاني.'),ts:Date.now()};
-    logEvent('error',(e.message||'error').slice(0,60));
+  const len=localStorage.getItem(LK)||'m';
+  const body={temperature:0.8,messages:buildMessages(SYS+(LEN[len]||LEN.m))};
+  let lastErr=null;
+  for(let i=0;i<PROVIDERS.length;i++){
+    try{
+      if(i>0) setStatus('بجرّب خدمة تانية…',true);
+      await callProvider(PROVIDERS[i],body,piece=>twAdd(piece));
+      if(twTarget){ lastErr=null; break; }
+      lastErr=new Error('empty reply');
+    }catch(e){ lastErr=e; }
+  }
+  if(!twTarget){
+    twFlush();
+    msgs[idx]={r:'e',t:friendly(lastErr),ts:Date.now()};
+    logEvent('error',((lastErr&&lastErr.message)||'error').slice(0,60));
     render(); busy=false; toggleSend(); setStatus(''); return;
   }
   twFlush();
@@ -612,12 +592,11 @@ async function run(){
   render(); persist(); scrollBottom();
 }
 
-function clearImg(){ imgData=null; imgMime=null; const r=$('attachRow'); if(r) r.style.display='none'; const t=$('thumb'); if(t) t.removeAttribute('src'); toggleSend(); }
 function autoGrow(){ const t=$('prompt'); t.style.height='auto'; t.style.height=Math.min(150,t.scrollHeight)+'px'; }
 function toggleSend(){
-  const t=$('prompt'); const has=(t.value.trim().length>0)||!!imgData;
+  const t=$('prompt'); const has=t.value.trim().length>0;
   $('send').classList.toggle('on',has&&!busy);
-  $('send').disabled=busy||!has||!key;
+  $('send').disabled=busy||!has;
 }
 
 function drawChatList(){
@@ -642,18 +621,6 @@ document.querySelectorAll('.sugs [data-s]').forEach(b=>{
   b.onclick=()=>{ const p=$('prompt'); p.value=b.dataset.s; autoGrow(); toggleSend(); p.focus(); setStatus('عدّل اللي بين القوسين وبعدها ابعت',true); };
 });
 
-const fileInput=document.createElement('input');
-fileInput.type='file'; fileInput.accept='image/*'; fileInput.style.display='none';
-document.body.appendChild(fileInput);
-$('imgBtn').onclick=()=>{ if(!key){setStatus('حط مفتاحك الأول',false);return;} fileInput.click(); };
-fileInput.onchange=e=>{
-  const f=e.target.files&&e.target.files[0]; if(!f) return;
-  if(f.size>4*1024*1024){ setStatus('الصورة كبيرة — خليها أقل من ٤ ميجا.',false); return; }
-  const fr=new FileReader();
-  fr.onload=()=>{ imgData=String(fr.result); imgMime=f.type||'image/jpeg'; $('thumb').src=imgData; $('attachRow').style.display='flex'; setStatus('',true); toggleSend(); };
-  fr.readAsDataURL(f);
-};
-$('rmImg').onclick=clearImg;
 
 (function(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -661,7 +628,6 @@ $('rmImg').onclick=clearImg;
   const btn=$('micBtn'); btn.style.display='flex';
   let rec=null,on=false;
   btn.onclick=()=>{
-    if(!key){ setStatus('حط مفتاحك الأول',false); return; }
     if(on){ try{rec.stop()}catch(e){} return; }
     try{
       rec=new SR(); rec.lang='ar-EG'; rec.interimResults=true; rec.continuous=false;
@@ -706,14 +672,11 @@ const CATMAP={'سكريبت':'script','كابشن':'caption','أفكار':'ideas
   $('composer').addEventListener('submit',e=>{ e.preventDefault(); send(); });
   $('prompt').addEventListener('input',()=>{ autoGrow(); toggleSend(); });
   $('prompt').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(); } });
-  $('saveKey').onclick=()=>{ const v=$('key').value.trim(); if(!v){ setKeyStatus('الصق المفتاح الأول.',false); return; } start(v,true); };
-  $('key').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('saveKey').click(); } });
   $('newBtn').onclick=()=>newChat();
-  $('clearKeyBtn').onclick=()=>{ if(confirm('تمسح المفتاح من المتصفح؟')){ localStorage.removeItem(K); key=''; $('keyCard').style.display='block'; $('prompt').disabled=true; toggleSend(); setKeyStatus('المفتاح اتشال.',true); $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); } };
   $('clearAll').onclick=()=>{ if(confirm('تمسح كل المحادثات المحفوظة؟ مش هينفع ترجعها.')){ localStorage.removeItem(CK); msgs=[]; newChat(false); drawChatList(); } };
-  autoGrow(); clearImg(); toggleSend(); render();
+  autoGrow(); toggleSend(); render();
   logEvent('visit');
-  if(key) start(key,false);
+  boot();
 })();
 
 </script>
