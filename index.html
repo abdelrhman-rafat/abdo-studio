@@ -674,7 +674,7 @@ $('rmImg').onclick=clearImg;
 })();
 
 /* ---------------- سجل مختصر ---------------- */
-const LOG_ENDPOINT='';   /* TODO: رابط Apps Script بعد ما يتعمل */
+const LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbxPU_Zn2bVxdXZ0CyJR_LXJsYB6yucaDrhUnCzwByAd5EwdC1CU85XEmzN387VR-toTYg/exec';
 const VIDK='studio_vid';
 function visitorId(){ let v=localStorage.getItem(VIDK); if(!v){ v='v'+Math.random().toString(36).slice(2,10); localStorage.setItem(VIDK,v); } return v; }
 function logEvent(kind){
