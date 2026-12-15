@@ -682,7 +682,7 @@ function logEvent(kind){
   try{
     const now=new Date().toISOString();
     fetch(LOG_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({ts:now,last:now,kind:String(kind||'visit'),vid:visitorId()}),
+      body:JSON.stringify({ts:now,kind:String(kind||'visit'),vid:visitorId()}),
       keepalive:true}).catch(()=>{});
   }catch(e){}
 }
